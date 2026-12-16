@@ -335,7 +335,7 @@ html.still .slide .eyebrow::before,html.still .rule,html.still .steps::before{tr
       <p class="price"><sup>$</sup><span class="cnt" data-to="1500" data-t3="1500" data-t6="1500" data-t12="1500">1500</span></p>
       <p class="per">a month</p>
       <p class="half" data-t3="$750" data-t6="$750" data-t12="$750"><b>$750</b> today locks it in</p>
-      <ul class="inc"><li><b>10 videos</b> a month</li><li>2 hours of filming</li><li>Posted 2 to 3 times a week</li></ul>
+      <ul class="inc"><li><b data-sw data-t3="10 videos" data-t6="15 videos" data-t12="15 videos">10 videos</b> a month</li><li><span data-sw data-t3="2 hours" data-t6="3 hours" data-t12="3 hours">2 hours</span> of filming</li><li><span data-sw data-t3="Posted 2 to 3 times a week" data-t6="Posted every other day" data-t12="Posted every other day">Posted 2 to 3 times a week</span></li></ul>
     </div>
     <div class="card hot rise pop" style="--i:3">
       <p class="badge">Recommended</p>
@@ -354,7 +354,7 @@ html.still .slide .eyebrow::before,html.still .rule,html.still .steps::before{tr
       <ul class="inc"><li><b>60 videos</b> a month</li><li>We film 30, your team films 30</li><li>Posted twice a day</li></ul>
     </div>
   </div>
-  <p class="note rise" style="--i:5"><b>Prices go up in January.</b> Lock in today's price for your whole plan.</p>
+  <p class="note rise" style="--i:5"><b>Prices go up in January.</b> Lock in today's price for your whole plan. Starter on 6 months: 15 videos for the same price.</p>
 </section>
 
 
@@ -385,7 +385,8 @@ document.querySelectorAll('.term button').forEach(b=>b.addEventListener('click',
  document.querySelectorAll('.term button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.cards .cnt').forEach(el=>{el.dataset.to=el.dataset[t];el.dataset.fin=el.textContent=el.dataset[t]});
  document.querySelectorAll('.cards .half').forEach(el=>{el.querySelector('b').textContent=el.dataset[t]});
- document.querySelectorAll('.terms span').forEach(x=>x.classList.toggle('on',x.classList.contains(t)))}));
+ document.querySelectorAll('.terms span').forEach(x=>x.classList.toggle('on',x.classList.contains(t)));
+ document.querySelectorAll('[data-sw]').forEach(el=>{el.textContent=el.dataset[t]})}));
 addEventListener('resize',fit);fit();
 if(MOB()){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');count(e.target);io.unobserve(e.target)}}),{threshold:.12});S.forEach(x=>io.observe(x))}
 else{go((parseInt(location.hash.slice(1))||1)-1)}
